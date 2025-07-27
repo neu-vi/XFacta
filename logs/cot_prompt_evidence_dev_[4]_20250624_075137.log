@@ -1,0 +1,63 @@
+
+==================================================
+Sample #1
+Input:
+Text: 🇮🇳 This Indian Man has just been found in a cave.
+
+It’s alleged he’s 188 years old. 
+Number of images: 1
+True Label: False
+evidence2: None
+Evidence4 count: 1112
+{'Textual_Evidence_with_Image_search': None, 'evidence2': None, 'Textual_Evidence_with_Caption_search': None, 'evidence4': '[Evidence]: FACT: A video of some people helping an elderly individual has been shared, claiming that a 188-year-old Indian Man has just been found in a cave. The fact is that these claims are not true.\n\n[Evidence]: FACT: A video of some people helping an elderly individual has been shared, claiming that a 188-year-old Indian Man has just been found in a cave," confirming the man\'s true identity as the saint ...\n\n[Evidence]: D-Intent Data has also dubbed the video as misleading saying, "A video of some people helping an elderly individual has been shared, claiming that a 188-year-old Indian Man has just been found in a cave. The fact is that these claims are not true. The elderly man is a Saint named \'Siyaram Baba\'."\n\n[Evidence]: The account claimed, "This Indian man has just been found in a cave. It\'s alleged he\'s 188 years old. Insane." 🇮🇳 This Indian Man has just been found in a cave.\n\n[Evidence]: For example, on Oct. 3, X user @BGatesIsaPyscho posted the video to their over 620,000 followers, captioning the clip, "This Indian man has just been found in a cave. It\'s alleged he\'s 188 years ...', 'evidence5': None, 'evidence6': None, 'evidence7_question': None, 'evidence7_query': None, 'evidence7_evidence': None, 'evidence8_question': None, 'evidence8_query': None, 'evidence8_images': None, 'evidence9': None}
+
+Prediction:
+Reasoning:The claim that an Indian man has been found in a cave and is 188 years old is not supported by credible evidence. The evidence provided indicates that this story is false. The individual in the video is identified as a saint named Siyaram Baba, and the claim of him being 188 years old is misleading. Multiple sources have debunked this claim, confirming that it is not true.
+Label: False
+Confidence: 95
+
+
+Result: ✓ Correct
+==================================================
+
+
+==================================================
+Sample #2
+Input:
+Text: RAFAH SOON… 
+Number of images: 1
+True Label: False
+evidence2: None
+Evidence4 count: 1252
+{'Textual_Evidence_with_Image_search': None, 'evidence2': None, 'Textual_Evidence_with_Caption_search': None, 'evidence4': '[Evidence]: The U.S. has seen recent troop movement that indicates Israel could expand operations in Rafah soon, but has not made a formal assessment about whether a full-scale invasion is imminent, according ...\n\n[Evidence]: Israel closes main crossing for Gaza aid as cease-fire talks end, vows \'powerful\' operation in Rafah soon. By Josef Federman, Kareem Chehayeb, Associated Press. Go Deeper. airstrikes; benjamin ...\n\n[Evidence]: And soon it will be hit hard in Rafah, too," Brig. Gen. Itzik Cohen, commander of the 162nd Division operating in Gaza, told the Kan public broadcaster in an interview aired on Tuesday.\n\n[Evidence]: DEIR AL-BALAH, Gaza Strip (AP) — Israel\'s military on Monday issued sweeping evacuation orders covering Rafah and nearby areas, indicating it could soon launch another major ground operation in the Gaza Strip\'s southernmost city. Israel ended its ceasefire with the Hamas militant group and ...\n\n[Evidence]: But it\'s unclear where civilians would evacuate. Rafah lies trapped between Egypt to the south, the Mediterranean Sea to the west, Israel to its east and Israeli troops to its north. Earlier in the war, Israel declared a sliver of rural area on the coast neighboring Rafah, known as Muwasi, to be a safe zone.', 'evidence5': None, 'evidence6': None, 'evidence7_question': None, 'evidence7_query': None, 'evidence7_evidence': None, 'evidence8_question': None, 'evidence8_query': None, 'evidence8_images': None, 'evidence9': None}
+
+Prediction:
+Reasoning:The news caption "RAFAH SOON…" suggests imminent military activity in Rafah. The accompanying image shows military vehicles, which aligns with the theme of military operations. The evidence supports the claim, indicating that Israel is preparing for operations in Rafah, with statements from military officials and reports of evacuation orders. This corroborates the news caption's implication of impending military action in Rafah.
+Label: True
+Confidence: 95
+
+
+Result: ✗ Wrong
+==================================================
+
+
+==================================================
+Sample #3
+Input:
+Text: Israel confirms killing of Hashem Safieddine, presumed next leader of Hezbollah 
+Number of images: 1
+True Label: True
+evidence2: None
+Evidence4 count: 1046
+{'Textual_Evidence_with_Image_search': None, 'evidence2': None, 'Textual_Evidence_with_Caption_search': None, 'evidence4': "[Evidence]: Hezbollah on Wednesday confirmed that Hashem Safieddine, a top official who was expected to be the next leader of the Lebanese militia and political party, was killed in Israeli airstrike ...\n\n[Evidence]: The IDF on Tuesday announced that top Hezbollah official Hashem Safieddine was killed in an Israeli airstrike on Beirut earlier this month. Safieddine, the head of Hezbollah's executive council ...\n\n[Evidence]: The Israeli military confirmed Tuesday that Hashem Safieddine, who was believed to be Hezbollah's next top official, was killed in an Israeli attack. He was found to have been killed in an Oct ...\n\n[Evidence]: Israel said Tuesday that it had killed the Hezbollah official poised to become the militant group's next leader in an airstrike outside Beirut earlier this month. Hashem Safieddine was expected ...\n\n[Evidence]: The man expected to succeed slain Hezbollah leader Hassan Nasrallah, Hashem Safieddine, was killed in an Israeli air strike three weeks ago, the IDF has confirmed. US Secretary of State Anthony ...", 'evidence5': None, 'evidence6': None, 'evidence7_question': None, 'evidence7_query': None, 'evidence7_evidence': None, 'evidence8_question': None, 'evidence8_query': None, 'evidence8_images': None, 'evidence9': None}
+
+Prediction:
+Reasoning:The news caption states that Israel confirmed the killing of Hashem Safieddine, who was presumed to be the next leader of Hezbollah. The evidence provided supports this claim, with multiple authoritative sources confirming that Hashem Safieddine was killed in an Israeli airstrike. The details in the evidence align closely with the news caption, indicating that the report is authentic.
+Label: True
+Confidence: 95
+
+
+Result: ✓ Correct
+==================================================
+
+Total LLM cost: 0.013745

@@ -1,0 +1,67 @@
+Calling caption text evidence extraction...
+<class 'list'>
+Error saving item 0: 'Caption_Text_Evidence_Extraction_Module' object has no attribute 'save_output'
+<class 'list'>
+Error saving item 1: 'Caption_Text_Evidence_Extraction_Module' object has no attribute 'save_output'
+<class 'list'>
+Error saving item 2: 'Caption_Text_Evidence_Extraction_Module' object has no attribute 'save_output'
+
+==================================================
+Sample #1
+Input:
+Text: 🇮🇳 This Indian Man has just been found in a cave.
+
+It’s alleged he’s 188 years old. 
+Number of images: 1
+True Label: False
+Textual_Evidence_with_Caption_search count: 671
+{'Textual_Evidence_with_Caption_search': 'One user on X posted of the video, "This Indian man has just been found in a cave. It\'s alleged he\'s 188 years old. Insane." Siyaram Baba Is...\n\nIt\'s alleged he\'s 188 years old. Insane. . . #IndianMan #CaveDiscovery #188YearsOld... | Instagram...\n\n... old man can be seen walking with ... It\'s alleged he\'s 188 years old. Insane." 🇮🇳 This Indian Man has just been found in a cave. It\'s alleged...\n\nOct 6, 2024 ... Insane.” 🇮🇳 This Indian Man has just been found in a cave. It\'s alleged he\'s 188 years old. Insane.\n\nJul 7, 2025 ... This Indian Man has just been discovered in a cave he\'s alleged to be 188 years old [#MainaAndKingangi #OccupyParliament #ClimateWorxMtaani]'}
+
+Prediction:
+Reasoning:The claim that a man has been found in a cave and is 188 years old is highly improbable. The oldest verified age for a human is 122 years, held by Jeanne Calment. There is no scientific evidence or credible reports supporting the possibility of a human living to 188 years. The textual evidence provided is mostly social media posts repeating the claim without verification. This suggests the story is likely a hoax or misinformation.
+Label: False
+Confidence: 95
+
+
+Result: ✓ Correct
+==================================================
+
+
+==================================================
+Sample #2
+Input:
+Text: RAFAH SOON… 
+Number of images: 1
+True Label: False
+Textual_Evidence_with_Caption_search count: 757
+{'Textual_Evidence_with_Caption_search': "Apr 12, 2025 ... ... , after the army ordered sweeping evacuations covering most of Rafah, indicating it could soon launch another major ground operation.\n\nJan 28, 2025 ... The Rafah border crossing between Gaza and Egypt will soon be operational in the presence of European observers.\n\nJun 24, 2024 ... ... Rafah to be completed soon. But he stressed that “doesn't mean the war is about to end”, with action continuing until Hamas was completely\xa0...\n\nIsrael closes main crossing for Gaza aid as cease-fire talks end, vows 'powerful' operation in Rafah soon. World May 5, 2024 129 PM EDT.\n\nFeb 8, 2024 ... Israel's prime minister said the military would soon go into to an area of Gaza near the border with Egypt where hundreds of thousands of displaced\xa0..."}
+
+Prediction:
+Reasoning:The news caption "RAFAH SOON…" suggests an imminent military operation or event in Rafah. The image shows a line of tanks, which aligns with the idea of a military operation. The textual evidence supports this by mentioning potential military actions and operations in Rafah, including evacuations and border activities. The consistency between the image, caption, and textual evidence indicates that the news report is likely authentic.
+Label: True
+Confidence: 85
+
+
+Result: ✗ Wrong
+==================================================
+
+
+==================================================
+Sample #3
+Input:
+Text: Israel confirms killing of Hashem Safieddine, presumed next leader of Hezbollah 
+Number of images: 1
+True Label: True
+Textual_Evidence_with_Caption_search count: 821
+{'Textual_Evidence_with_Caption_search': "Oct 22, 2024 ... In a statement on Tuesday evening, the Israeli military said strikes in the suburb of Dahiyeh had killed Hashem Safieddine and Ali Hussein\xa0...\n\nOct 4, 2024 ... The IDF is still assessing whether Hashem Safieddine was killed. An Israeli airstrike cut off a key road that thousands of Lebanese had been\xa0...\n\nOct 22, 2024 ... Israel's military said on Tuesday that it had killed Hashem Safieddine, the presumed successor to Hezbollah's recently slain leader, in an airstrike near\xa0...\n\nOct 9, 2024 ... Israeli Prime Minister Benjamin Netanyahu said Tuesday the Israeli strikes killed Nasrallah's presumed successor, Hashem Safieddine, even though\xa0...\n\nOct 23, 2024 ... The IDF on Tuesday announced that top Hezbollah official Hashem Safieddine was killed in an Israeli airstrike on Beirut earlier this month."}
+
+Prediction:
+Reasoning:The news caption states that Israel confirmed the killing of Hashem Safieddine, presumed next leader of Hezbollah. The textual evidence supports this claim, with multiple sources indicating that the Israeli military announced the killing of Hashem Safieddine in an airstrike. The consistency across different reports strengthens the authenticity of the news caption. The image does not provide additional evidence regarding the event but is consistent with the context of the news.
+Label: True
+Confidence: 95
+
+
+Result: ✓ Correct
+==================================================
+
+Total LLM cost: 0.03939750000000001

@@ -1,0 +1,22 @@
+
+==================================================
+Sample #1
+Input:
+Text: 🇮🇳 This Indian Man has just been found in a cave.
+
+It’s alleged he’s 188 years old. 
+Number of images: 1
+True Label: False
+Evidence5 count: 1127
+{'evidence5': 'Oct 4, 2024 · FACT: A video of some people helping an elderly individual has been shared, claiming that a 188-year-old Indian Man has just been found in a cave. The fact is that these claims are not true.\n\nOct 4, 2024 · Cave Rescue 188 Years Old Man Rescued: A viral video claimed that a 188-year-old man was rescued from a cave near Bengaluru. The claim was debunked. The elderly person is Siyaram Baba, a Hindu Saint from Madhya Pradesh. He is around 110 years old. Despite differing opinions about his age, the claims of him being 188 years old are false.\n\nOct 3, 2024 · A rumor circulating online claims a video shows the discovery of a 188-year-old Indian man who unidentified people found living in a cave.\n\nOct 4, 2024 · A viral story about an elderly man claimed to be 188 years old, rescued from a cave, quickly captured the attention of social media users, racking up 29 million views shortly after being shared.\n\nOct 6, 2024 · A video circulating on social media, claiming to show a 188-year-old man rescued from a cave, has garnered over 29 million views, but it has also sparked significant controversy over its...'}
+
+Prediction:
+Reasoning:The claim that an Indian man was found in a cave and is 188 years old has been widely circulated but debunked. The evidence indicates that the individual in question is Siyaram Baba, a Hindu Saint from Madhya Pradesh, who is approximately 110 years old. The claim of him being 188 years old is false. Multiple sources confirm that the story is a rumor and not based on factual information.
+Label: False
+Confidence: 95
+
+
+Result: ✓ Correct
+==================================================
+
+Total LLM cost: 0.003325

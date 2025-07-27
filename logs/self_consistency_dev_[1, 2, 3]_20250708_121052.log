@@ -1,0 +1,12 @@
+Processing image: /projects/vig/hzy/XFacta/fake_sample/media/batch5/84/images/img0.jpeg
+
+============================================================
+Running Self-Consistency Inference (Majority Voting)
+Caption: 🇮🇳 This Indian Man has just been found in a cave.
+
+It’s alleged he’s 188 years old. 
+Image count: 1
+True Label: False
+Sampling 5 times...
+------------------------------------------------------------
+Total LLM cost: 0

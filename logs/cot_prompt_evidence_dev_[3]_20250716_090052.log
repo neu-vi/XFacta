@@ -1,0 +1,23 @@
+Calling caption text evidence extraction...
+
+==================================================
+Sample #1
+Input:
+Text: 🇮🇳 This Indian Man has just been found in a cave.
+
+It’s alleged he’s 188 years old. 
+Number of images: 1
+True Label: False
+Textual_Evidence_with_Caption_search count: 84
+{'Textual_Evidence_with_Caption_search': '🇮🇳 This Indian Man has just been found in a cave.\n\nIt’s alleged he’s 188 years old. '}
+
+Prediction:
+Reasoning:The claim that a man has been found in a cave and is 188 years old is highly improbable. The oldest verified age for a human is 122 years, held by Jeanne Calment. There is no scientific evidence or credible documentation to support the possibility of a human living to 188 years. Additionally, there are no reliable news sources or scientific reports confirming this claim. The image does not provide any evidence to support the age claim either.
+Label: False
+Confidence: 95
+
+
+Result: ✓ Correct
+==================================================
+
+Total LLM cost: 0.009212500000000002

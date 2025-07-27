@@ -1,0 +1,23 @@
+Processing image: /projects/vig/hzy/XFacta/fake_sample/media/batch5/84/images/img0.jpeg (UID: 0)
+Failed to parse article at https://x.com/MrBlackOG/status/1857806668962181374: Article `download()` failed with 400 Client Error: Bad Request for url: https://x.com/MrBlackOG/status/1857806668962181374 on URL https://x.com/MrBlackOG/status/1857806668962181374
+Failed to parse article at https://x.com/AGiannas/status/1841786303051973094: Article `download()` failed with 400 Client Error: Bad Request for url: https://x.com/AGiannas/status/1841786303051973094 on URL https://x.com/AGiannas/status/1841786303051973094
+
+==================================================
+Sample #1
+Input:
+Text: 🇮🇳 This Indian Man has just been found in a cave.
+
+It’s alleged he’s 188 years old. 
+Number of images: 1
+True Label: False
+
+Prediction:
+Reasoning:The claim that a man is 188 years old is highly improbable given the current understanding of human biology and longevity. The oldest verified age for a human is 122 years. The image shows an elderly man, but there is no evidence to support the claim of such an extreme age. This type of story often circulates as a hoax or misinformation.
+Label: False
+Confidence: 95
+
+
+Result: ✓ Correct
+==================================================
+
+Total LLM cost: 0.004605000000000001

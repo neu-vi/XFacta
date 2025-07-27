@@ -1,0 +1,25 @@
+[33mTool learning Warning: DuckDuckGo search failed on 🇮🇳 This Indian Man has just been found in a cave.
+
+It’s alleged he’s 188 years old. . https://duckduckgo.com/news.js?l=us-en&o=json&noamp=1&q=%F0%9F%87%AE%F0%9F%87%B3+This+Indian+Man+has+just+been+found+in+a+cave.%0A%0AIt%E2%80%99s+alleged+he%E2%80%99s+188+years+old.+&vqd=4-126691106434199826020342929428438238842&p=-2 403 Ratelimit. Retry 1/3.[0m
+
+==================================================
+Sample #1
+Input:
+Text: 🇮🇳 This Indian Man has just been found in a cave.
+
+It’s alleged he’s 188 years old. 
+Number of images: 1
+True Label: False
+Evidence4 count: 1138
+{'evidence4': 'For example, on Oct. 3, X user @BGatesIsaPyscho posted the video to their over 620,000 followers, captioning the clip, "This Indian man has just been found in a cave. It\'s alleged he\'s 188 years ...\n\nAlong with the video, where the old man can be seen walking with assistance from two men, the social media handle wrote, "This Indian man has just been found in a cave. It\'s alleged he\'s 188 years ...\n\nA user called Concerned Citizen shared the video on X, where it\'s had around 30 million views.. He wrote: \'This Indian Man has just been found in a cave. It\'s alleged he\'s 188 years old.\n\nHowever, the truth was the video did not show a 188-year-old man who rescuers or anyone else found in a cave. While we were not able to determine his exact age, we did find data claiming the man — identified in reports by the Indian fact-checkers at D-Intent Data as Siyaram Baba — was around 110 years old as of 2024.The rumor possibly originated from a Facebook account named On Zero.\n\nThe account claimed, "This Indian man has just been found in a cave. It\'s alleged he\'s 188 years old. Insane." 🇮🇳 This Indian Man has just been found in a cave.'}
+
+Prediction:
+Reasoning:The claim that an Indian man was found in a cave and is 188 years old is not supported by credible evidence. The video and images circulating online have been fact-checked, and it has been determined that the man, identified as Siyaram Baba, is not 188 years old. Reports from Indian fact-checkers suggest he is around 110 years old. The claim appears to have originated from social media and lacks verification from authoritative sources.
+Label: False
+Confidence: 95
+
+
+Result: ✓ Correct
+==================================================
+
+Total LLM cost: 0.003407500000000001
