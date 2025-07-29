@@ -168,6 +168,3 @@ python Predict.py --llm_name xxx --data_path xxx --reasoning_approach xxx --data
 ```
 
 ## 📖 Citation
-# X
-# X
-# X
