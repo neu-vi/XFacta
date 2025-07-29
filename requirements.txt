@@ -8,7 +8,7 @@ fasttext
 newspaper3k
 lxml[html_clean]
 google-genai
-duckduckgo-search
+ddgs
 langdetect
-
+pillow
 

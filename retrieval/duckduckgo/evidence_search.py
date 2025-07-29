@@ -3,7 +3,7 @@ import json
 import time
 
 from newspaper import Article
-from duckduckgo_search import DDGS
+from ddgs import DDGS
 from duckduckgo_search.exceptions import DuckDuckGoSearchException
 
 from utils.predict_region import predict_region, pwarn

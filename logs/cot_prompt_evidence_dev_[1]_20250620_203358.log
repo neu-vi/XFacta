@@ -1,5 +1,0 @@
-Processing image: /projects/vig/hzy/XFacta/fake_sample/media/batch5/84/images/img0.jpeg
-Failed to parse article at https://x.com/MrBlackOG/status/1857806668962181374: Article `download()` failed with 400 Client Error: Bad Request for url: https://x.com/MrBlackOG/status/1857806668962181374 on URL https://x.com/MrBlackOG/status/1857806668962181374
-Failed to parse article at https://x.com/AGiannas/status/1841786303051973094: Article `download()` failed with 400 Client Error: Bad Request for url: https://x.com/AGiannas/status/1841786303051973094 on URL https://x.com/AGiannas/status/1841786303051973094
-Processing image: /projects/vig/hzy/XFacta/fake_sample/media/batch8/56/images/img0.jpeg
-Processing image: /projects/vig/hzy/XFacta/real_sample/media/batch4/94/images/img0.jpeg

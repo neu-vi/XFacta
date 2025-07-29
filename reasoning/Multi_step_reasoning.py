@@ -1,7 +1,6 @@
 import dspy
 from typing import List
 
-# Step 1: 判断 caption 是否真实（基于文本证据和图像）
 class CheckCaptionAuthenticity(dspy.Signature):
     "Verify the authenticity of news caption."
     news_caption: str = dspy.InputField(desc="The news caption.")
@@ -24,7 +23,6 @@ class CaptionAuthModule(dspy.Module):
         )
 
 
-# Step 2: 判断图片是否误用（基于 caption、images 和图像文本证据）
 class CheckImageMisuse(dspy.Signature):
     "Verify the misuse of the image"
     news_caption: str = dspy.InputField(desc="The news caption.")
@@ -47,7 +45,6 @@ class ImageMisuseModule(dspy.Module):
         )
 
 
-# Step 3: 综合判断
 class FinalDecision(dspy.Signature):
     "Based on the judgment of the previous two steps, verify the authenticity of news report. Only label the overall news as False if the image misuse could lead readers to form a wrong impression about the news event. If the image is generic or only loosely relevant but does not cause misunderstanding, the news report may still be considered authentic."
 
@@ -81,7 +78,6 @@ class FinalDecisionModule(dspy.Module):
         )
 
 
-# 总控模块：串联三个步骤
 class MultistepNewsChecker(dspy.Module):
     def __init__(self):
         self.caption_checker = CaptionAuthModule()
@@ -103,7 +99,6 @@ class MultistepNewsChecker(dspy.Module):
             print(f"Input Caption: {text}")
             print(f"Ture Label: {label}")
 
-            # Step 1: 判断 caption 真伪
             cap_result = self.caption_checker.forward(
                 caption=text,
                 images=images,
@@ -114,7 +109,6 @@ class MultistepNewsChecker(dspy.Module):
             print(f"Confidence: {cap_result.confidence}")
             print(f"Reasoning: {cap_result.reasoning}")
 
-            # Step 2: 判断图片是否误用
             img_result = self.image_checker.forward(
                 caption=text,
                 images=images,
@@ -125,7 +119,6 @@ class MultistepNewsChecker(dspy.Module):
             print(f"Confidence: {img_result.confidence}")
             print(f"Reasoning: {img_result.reasoning}")
 
-            # Step 3: 综合决策
             final_result = self.final_decider.forward(
                 caption=text,
                 images=images,

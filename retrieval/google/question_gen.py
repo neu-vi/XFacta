@@ -48,12 +48,12 @@ class Question_Generation_Module(dspy.Module):
         return uncertainty, text_evidence_query, image_evidence_query
     
     
-def run_generation_pipeline(batch_data, split="test"):
+def run_generation_pipeline(batch_data, split="dev"):
     model = Question_Generation_Module()
 
     for i, item in enumerate(tqdm.tqdm(batch_data)):
         uncertainty, text_evidence_query, image_evidence_query = model(item.get('images', []), item['text'])
-        output_path = f"/home/han.zeyu/XYZ/outputs/generated_questions_temp/test/{i}/question_gen/annotation.json"
+        output_path = f"./output/generated_questions/{split}/{i}/question_gen/annotation.json"
         os.makedirs(os.path.dirname(output_path), exist_ok=True)
         with open(output_path, 'w', encoding='utf-8') as file:
             json.dump({

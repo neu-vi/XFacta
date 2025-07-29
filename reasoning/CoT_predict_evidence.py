@@ -24,7 +24,6 @@ def create_signature(selected_evidences):
         )
     if 2 in selected_evidences:
         annotations["evidence2"] = List[dspy.Image]
-        #annotations["evidence2_snippet"] = List[str]
         attrs["evidence2"] = dspy.InputField(
             desc="Retrieved Image Evidence from News Caption: Image evidence retrieved by searching the news caption. The search returns multiple web pages related to the caption, from which relevant images are extracted. If this image evidence aligns closely with the news images, it demonstrates that the news image and the news caption are moderately consistent.",
             default=None
@@ -74,7 +73,6 @@ def create_signature(selected_evidences):
         annotations["evidence8_question"] = str
         annotations["evidence8_query"] = str
         annotations["evidence8_images"] = List[dspy.Image]
-        #annotations["evidence8_snippet"] = str
         attrs["evidence8_question"] = dspy.InputField(
             desc="It could be a part or detail of the news story that you're not sure about, so you ask the following query to check",
              default=None
@@ -85,18 +83,6 @@ def create_signature(selected_evidences):
         )
         attrs["evidence8_images"] = dspy.InputField(
             desc="Image Evidence retrieved by searching the specially designed query. This retrieved evidence is the image related to the query.",
-            default=None
-        )
-        """
-        attrs["evidence8_snippet"] = dspy.InputField(
-            desc="The snippets associated with the Retrieved evidence8_images.",
-            default=None
-        )
-        """
-    if 9 in selected_evidences:
-        annotations["evidence9"] = List[str]
-        attrs["evidence9"] = dspy.InputField(
-            desc="Entities extracted from news images,it may reflect something on the image.",
             default=None
         )
     annotations["label"] = bool
@@ -131,15 +117,11 @@ class CoT_Predict_Module_Evidence(dspy.Module):
             if label is not None:
                 print(f"True Label: {label}")
             evidence_args = {}
-
             if 1 in self.include_evidences and evidence1 is not None:
                 evidence_args['Textual_Evidence_with_Image_search'] = evidence1
-                print(type(evidence1))
-                print(f"Textual_Evidence_with_Image_search count: {len(evidence1)}")
             elif 1 in self.include_evidences:
                 evidence_args['Textual_Evidence_with_Image_search'] = None
 
-        
             if 2 in self.include_evidences and evidence2 is not None:
                 evidence2_paths = []
                 skipped_images = 0
@@ -163,103 +145,74 @@ class CoT_Predict_Module_Evidence(dspy.Module):
                 else:
                     evidence_args['evidence2'] = None
 
-                print(f"Evidence2 images count: {len(evidence2_paths)}")
             elif 2 in self.include_evidences:
                 evidence_args['evidence2'] = None
             
             if 3 in self.include_evidences and evidence3 is not None:
                 evidence_args['Textual_Evidence_with_Caption_search'] = evidence3
-                print(f"Textual_Evidence_with_Caption_search count: {len(evidence3)}")
             elif 3 in self.include_evidences:
                 evidence_args['Textual_Evidence_with_Caption_search'] = None
 
-            
-            # Process evidence4
             if 4 in self.include_evidences and evidence4 is not None:
                 evidence_args['evidence4'] = evidence4
-                print(f"Evidence4 count: {len(evidence4)}")
             elif 4 in self.include_evidences:
                 evidence_args['evidence4'] = None
-            
-            # Process evidence5
+
             if 5 in self.include_evidences and evidence5 is not None:
                 evidence_args['evidence5'] = evidence5
-                print(f"Evidence5 count: {len(evidence5)}")
             elif 5 in self.include_evidences:
                 evidence_args['evidence5'] = None
-            
+
             if 6 in self.include_evidences and evidence6 is not None:
                 evidence6_paths = []
                 skipped_images = 0
+                evidence6 = evidence6.split('\n\n')
 
                 for item in evidence6:
-                    if 'local_image_path' in item:
-                        image_path = item['local_image_path']
-                        if os.path.exists(image_path):
-                            try:
-                                # Try to open the image
-                                with Image.open(image_path) as img:
-                                    # Check if the image is valid (for example, checking if it's not empty)
-                                    img.verify()  # Verify that it is a valid image
-                                    evidence6_paths.append(image_path)
-                            except (IOError, SyntaxError):
-                                skipped_images += 1
-                                print(f"Warning: Skipped invalid image {image_path}")
+                    match = re.search(r'\[Image Evidence\]: (.+)', item)
+                    if match:
+                        local_image_path = match.group(1).strip()
+                        if os.path.exists(local_image_path):
+                            evidence6_paths.append(local_image_path)
                         else:
                             skipped_images += 1
-                            print(f"Warning: Skipped non-existent image {image_path}")
 
                 if skipped_images > 0:
-                    print(f"Warning: Skipped {skipped_images} non-existent or invalid images")
+                    print(f"Warning: Skipped {skipped_images} non-existent local image files")
 
                 if evidence6_paths:
                     evidence_args['evidence6'] = evidence6_paths
                 else:
                     evidence_args['evidence6'] = None
 
-                print(f"Evidence6 images count: {len(evidence6_paths)}")
             elif 6 in self.include_evidences:
                 evidence_args['evidence6'] = None
 
-            # Process evidence7
             if 7 in self.include_evidences and evidence7 is not None:
                 evidence_args['evidence7_question'] = evidence7[0]['question']
                 evidence_args['evidence7_query'] = evidence7[0]['query']
                 evidence_args['evidence7_evidence'] = [ev['text'] for ev in evidence7]
-                print(f"Evidence7 images count: {len(evidence7)}")
             elif 7 in self.include_evidences:
                 evidence_args['evidence7_question'] = None
                 evidence_args['evidence7_query'] = None
                 evidence_args['evidence7_evidence'] = None
 
-            # Process evidence8
             if evidence8 is not None and evidence8:
                 evidence_args['evidence8_question'] = evidence8[0]['question']
-                evidence_args['evidence8_query'] = evidence8[0]['query']  # 保留 evidence8_query
+                evidence_args['evidence8_query'] = evidence8[0]['query'] 
                 evidence_args['evidence8_images'] = [ev['local_image_path'] for ev in evidence8] if evidence8 else None
-                print(f"Evidence8 images count: {len(evidence8)}")
-                #evidence_args['evidence8_snippet'] = [ev['snippet'] for ev in evidence8] if evidence8 else None
             else:
                 evidence_args['evidence8_question'] = None
                 evidence_args['evidence8_query'] = None 
                 evidence_args['evidence8_images'] = None
-                #evidence_args['evidence8_snippet'] = None
 
-            # Process evidence1
             if evidence9 is not None:
                 evidence_args['evidence9'] = evidence9
                 print(f"Evidence1 count: {len(evidence9)}")
             else:
                 evidence_args['evidence9'] = None
 
-            # 移除为空、为 None 或空列表/字符串的字段
-            evidence_args = {
-                k: v for k, v in evidence_args.items()
-                if v not in [None, "", [], {}]
-            }
-
             print(evidence_args)
-            # 调用预测模块
             output = self.cot_predict_module(
                 news_caption=text, 
                 news_images=images,

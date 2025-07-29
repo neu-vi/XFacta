@@ -72,8 +72,8 @@ def main(args):
     dspy.configure(lm=llm)
 
     raw_data = read_data(args.data_path, split=args.dataset_split)
-    raw_data=raw_data[0:5]
-    raw_data = load_evidence(raw_data, include_evidences=args.include_evidences,filter_untrusted=args.filter_untrusted,top_k=args.top_k_evidence)
+    raw_data=raw_data[0:6]
+    raw_data = load_evidence(raw_data, include_evidences=args.include_evidences,filter_untrusted=args.filter_untrusted,top_k=args.top_k_evidence,dataset_type=args.dataset_split,evidence_cache=args.evidence_cache)
 
     if args.evidence_extraction == "caption_text":
         print("Calling caption text evidence extraction...")
@@ -83,61 +83,20 @@ def main(args):
             if 'evidence3' not in item or not isinstance(item['evidence3'], (str, list)):
                 print(f"Skipping item {i} due to missing or malformed evidence3")
                 continue
-            # Step 1: convert to list if it is a single long string
             if isinstance(item['evidence3'], str):
-                documents = item['evidence3'].split('\n\n')  # or use another split if appropriate
-                print(documents)
+                documents = item['evidence3'].split('\n\n')
             else:
                 documents = item['evidence3']
-            # Step 2: run extraction module
             try:
                 extracted = caption_text_extraction_module.forward(
                     caption_query=item['text'],
                     image_query=item['images'],
                     documents=documents
                 )
-                print(extracted)
             except Exception as e:
                 print(f"Error on item {i}: {e}")
                 continue
-            # Step 3: convert back to a single string (you control format)
             item['evidence3'] = "\n\n".join(extracted)
-
-    # if args.evidence_extraction == "caption_text":
-    #     print("Calling caption text evidence extraction...")
-    #     caption_text_extraction_module = Caption_Text_Evidence_Extraction_Module()
-
-    #     for i, item in enumerate(raw_data):
-    #         if 'evidence3' not in item or not isinstance(item['evidence3'], (str, list)):
-    #             print(f"Skipping item {i} due to missing or malformed evidence3")
-    #             continue
-            
-    #         if isinstance(item['evidence3'], str):
-    #             documents = item['evidence3'].split('\n\n')  
-    #             print(documents)
-    #         else:
-    #             documents = item['evidence3']
-            
-    #         try:
-    #             extracted = caption_text_extraction_module.forward(
-    #                 caption_query=item['text'],
-    #                 image_query=item['images'],
-    #                 documents=documents
-    #             )
-    #             print(extracted)
-    #         except Exception as e:
-    #             print(f"Error on item {i}: {e}")
-    #             continue
-            
-    #         item['evidence3'] = "\n\n".join(extracted)
-            
-    #         output_path = f"./output/processed_item_{i}.json"  
-    #         try:
-    #             caption_text_extraction_module.save_output([item], output_path)
-    #             print(f"Saved processed item {i} to {output_path}")
-    #         except Exception as e:
-    #             print(f"Error saving item {i}: {e}")
-
 
     elif args.evidence_extraction == "image_text":
         print("Calling image text evidence extraction...")
@@ -158,9 +117,6 @@ def main(args):
                 print(f"Error processing item {i}: {e}")
                 continue
             item['evidence1'] = "\n\n".join(extracted)
-            print(f"Item {i} processed:")
-            print(f"  Type before: str --> Converted to list of {len(documents)} docs")
-            print(f"  Extracted: {len(extracted)} docs")
 
 
     if args.reasoning_approach == "multi_step":
@@ -204,16 +160,18 @@ if __name__ == "__main__":
         "--dataset_split", type=str, choices=["dev", "test"], default="dev"
     )
     parser.add_argument("--include_evidences", type=int, nargs='+', default=[],
-                       help="要包含的证据类型，数字1-8对应六种不同证据，例如 --include_evidences 1 3 5")
+                       help="The types of evidence to be included correspond to six distinct categories, numbered 1 through 8, for example: --include_evidences 1 3 5.")
     parser.add_argument(
         "--evidence_extraction", type=str, choices=["caption_text", "image_text"], default=None, help="选择提取证据的类型：'caption_text' 或 'image_text'"
     )
     parser.add_argument("--filter_untrusted",action="store_true",
-                       help="是否启用域名过滤（默认不开启）。添加该参数表示启用过滤（使用完整黑名单）"
+                       help="Whether to enable domain name filtering (default is not enabled). Adding this parameter indicates enabling the filtering."
     )
     parser.add_argument("--top_k_evidence",type=int,default=5,
-                       help="每种证据最多保留的条数，默认5条"
+                       help="The maximum number of items to retain for each type of evidence is 5, by default."
     )
+    parser.add_argument('--evidence_cache', action="store_true",
+                       help="Set to use cached evidence")
     args = parser.parse_args()
 
     main(args)
