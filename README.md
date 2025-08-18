@@ -1,4 +1,4 @@
-# XFacta: Contemporary, Real-World Dataset and Evaluation for Multimodal Misinformation Detection with Multimodal LLMs
+# [XFacta: Contemporary, Real-World Dataset and Evaluation for Multimodal Misinformation Detection with Multimodal LLMs](https://arxiv.org/abs/2508.09999)
 
 ## 🧠 About
 ![Example image](./XFacta.png)
@@ -168,3 +168,13 @@ python Predict.py --llm_name xxx --data_path xxx --reasoning_approach xxx --data
 ```
 
 ## 📖 Citation
+```
+@article{xiao2025xfacta,
+  title={XFacta: Contemporary, Real-World Dataset and Evaluation for Multimodal Misinformation Detection with Multimodal LLMs},
+  author={Xiao, Yuzhuo and Han, Zeyu and Wang, Yuhan and Jiang, Huaizu},
+  journal={arXiv preprint arXiv:2508.09999},
+  year={2025}
+}
+```
+
+
